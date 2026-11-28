@@ -1,7 +1,8 @@
 name: Build APK
 on: [push, workflow_dispatch]
+
 permissions:
-  contents: write # <- ДОЗВІЛ ЗАПИСУ
+  contents: write # Дозвіл для бота закидати APK назад
 
 jobs:
   build:
@@ -61,5 +62,5 @@ jobs:
           git config --global user.name 'github-actions'
           git config --global user.email 'github-actions@github.com'
           git add HantoO-APK.apk
-          git commit -m "auto: compiled APK from React project" || exit 0
+          git commit -m "auto: compiled updated APK" || exit 0
           git push origin HEAD:main
