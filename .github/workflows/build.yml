@@ -32,11 +32,11 @@ jobs:
       - name: Setup Capacitor Android
         run: |
           cd source
-          # Ініціалізуємо Capacitor, якщо немає конфігу
-          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
-            npx cap init Hantix com.hantix.app --web-dir=dist
+          # Якщо папки android немає, створюємо її
+          if [ ! -d "android" ]; then
+            npx cap add android
           fi
-          npx cap add android
+          # Синхронізуємо зібрані веб-файли (dist) з Android-проектом
           npx cap sync android
           
       - name: Build Android APK
