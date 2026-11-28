@@ -7,10 +7,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
 
       - name: Set up Node.js
@@ -32,17 +32,17 @@ jobs:
       - name: Setup Capacitor Android
         run: |
           cd source
-          # Якщо папки android немає, створюємо її
           if [ ! -d "android" ]; then
             npx cap add android
           fi
-          # Синхронізуємо зібрані веб-файли (dist) з Android-проектом
           npx cap sync android
           
       - name: Build Android APK
         run: |
           cd source/android
           chmod +x gradlew
+          # Примусово вказуємо Java 21 для Gradle, якщо він не бачить іншого
+          export JAVA_HOME=$JAVA_HOME_21_X64
           ./gradlew assembleDebug
           
       - name: Copy APK
@@ -60,5 +60,5 @@ jobs:
           git config --global user.name 'github-actions'
           git config --global user.email 'github-actions@github.com'
           git add HantoO-APK.apk
-          git commit -m "auto: compiled APK from React project" || exit 0
+          git commit -m "auto: compiled APK with JDK 21" || exit 0
           git push origin HEAD:main
