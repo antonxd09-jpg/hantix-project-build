@@ -2,7 +2,7 @@ name: Build APK
 on: [push, workflow_dispatch]
 
 permissions:
-  contents: write # Дозвіл для бота закидати APK назад
+  contents: write
 
 jobs:
   build:
